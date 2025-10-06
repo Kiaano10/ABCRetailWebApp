@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Contracts (File Storage)";
+}
+
+<h2 class="text-center mb-4">Manage Contracts</h2>
+
+<div class="card mx-auto mb-4" style="max-width: 500px;">
+    <div class="card-body">
+        <h5 class="card-title text-center">Upload New Contract</h5>
+        <form method="post" enctype="multipart/form-data" asp-action="Upload" asp-controller="File">
+            <div class="mb-3">
+                <input type="file" name="file" class="form-control" required />
+                <small class="form-text text-muted">Supported formats: PDF, DOCX, max size: 10MB</small>
+            </div>
+            <button type="submit" class="btn btn-info text-dark w-100">Upload Contract</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-body">
+        <h5 class="card-title">Uploaded Contracts</h5>
+        @if (Model != null && Model.Count > 0)
+        {
+            <table class="table table-hover table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>File Name</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td>@f</td>
+                            <td class="text-end">
+                                <a href="@Url.Content($"https://st10438426.file.core.windows.net/contracts/{f}")" target="_blank" class="btn btn-sm btn-outline-secondary me-2">View</a>
+                                <form method="post" asp-action="Delete" asp-controller="File" class="d-inline">
+                                    <input type="hidden" name="fileName" value="@f" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No contracts uploaded yet.</p>
+        }
+    </div>
+</div>
+
+<style>
+    h2 {
+        font-weight: 600;
+    }
+
+    .card {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+</style>

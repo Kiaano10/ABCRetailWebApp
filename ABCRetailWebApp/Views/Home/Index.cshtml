@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "ABC Retail Storage App";
+}
+
+<h1 class="text-center mb-4">ABC Retail - Azure Storage Dashboard</h1>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col">
+        <div class="card h-100 border-primary">
+            <div class="card-body text-center">
+                <h5 class="card-title">Product Images (Blob Storage)</h5>
+                <p class="card-text">Upload, view, and manage product images stored in Azure Blob Storage.</p>
+                <a href="/Blob" class="btn btn-primary">Go to Blob Storage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <h5 class="card-title">Customers & Products (Table Storage)</h5>
+                <p class="card-text">Manage customer profiles and product information using Azure Table Storage.</p>
+                <a href="/Table" class="btn btn-success">Go to Table Storage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+                <h5 class="card-title">Process Orders (Queue Storage)</h5>
+                <p class="card-text">Send and process order messages asynchronously using Azure Queue Storage.</p>
+                <a href="/Queue" class="btn btn-warning text-dark">Go to Queue Storage</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card h-100 border-info">
+            <div class="card-body text-center">
+                <h5 class="card-title">Contracts (File Share)</h5>
+                <p class="card-text">Upload and manage contract files using Azure File Storage.</p>
+                <a href="/File" class="btn btn-info text-dark">Go to File Storage</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    h1 {
+        font-weight: 600;
+    }
+
+    .card {
+        transition: transform 0.2s;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+</style>

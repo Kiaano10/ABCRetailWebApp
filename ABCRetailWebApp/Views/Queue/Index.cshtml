@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Order Processing Queue";
+}
+
+<h2 class="text-center mb-4">Order Processing Queue</h2>
+
+<div class="card mx-auto mb-4" style="max-width: 500px;">
+    <div class="card-body">
+        <h5 class="card-title text-center">Send a New Order Message</h5>
+        <form method="post" asp-action="Send">
+            <div class="mb-3">
+                <input name="message" class="form-control" placeholder="Enter message..." required />
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-warning">Send to Queue</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-3">
+            <a asp-action="ViewMessages" class="btn btn-outline-primary">📥 View Queue Messages</a>
+        </div>
+    </div>
+</div>
+
+<div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-body">
+        <h5 class="card-title">Queue Messages</h5>
+        <p class="text-muted">Messages fetched from Azure Queue Storage:</p>
+
+        @if (Model != null && Model.Count > 0)
+        {
+            <ul class="list-group">
+                @foreach (var msg in Model)
+                {
+                    <li class="list-group-item">@msg</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No messages found in the queue.</p>
+        }
+    </div>
+</div>
+
+<style>
+    h2 {
+        font-weight: 600;
+    }
+</style>
